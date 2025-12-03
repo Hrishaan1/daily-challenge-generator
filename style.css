@@ -1,0 +1,707 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --background-color: #f9fafb;
+    --surface-color: #ffffff;
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Dark Mode Colors */
+:root.dark-mode {
+    --background-color: #111827;
+    --surface-color: #1f2937;
+    --text-primary: #f3f4f6;
+    --text-secondary: #d1d5db;
+    --border-color: #374151;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px 0;
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+    color: var(--primary-color);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    position: absolute;
+    right: 0;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    padding: 0;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+    background-color: var(--primary-color);
+    opacity: 0.1;
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.theme-icon {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover .theme-icon {
+    transform: rotate(20deg);
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Challenge of the Day Section */
+.challenge-of-day-section {
+    margin-bottom: 10px;
+}
+
+.challenge-of-day-card {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+}
+
+.challenge-of-day-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+
+.challenge-of-day-card h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    opacity: 0.95;
+}
+
+.date-display {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-bottom: 16px;
+}
+
+.featured-challenge {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+.featured-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.featured-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.featured-checkbox-label:hover {
+    opacity: 1;
+}
+
+.featured-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: white;
+    min-width: 20px;
+}
+
+/* Form Section */
+.form-section {
+    background: var(--surface-color);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.form-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.input-group {
+    display: flex;
+    gap: 12px;
+}
+
+.challenge-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    min-height: 44px;
+}
+
+.challenge-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.challenge-input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    white-space: nowrap;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+    width: 100%;
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: #dc2626;
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-danger:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Tab Controls */
+.tab-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--border-color);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tab-btn {
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    min-height: 44px;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* Challenges Section */
+.challenges-section {
+    background: var(--surface-color);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.challenges-section h2 {
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    font-size: 1.25rem;
+}
+
+.challenges-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 500px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.challenges-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.challenges-list::-webkit-scrollbar-track {
+    background: var(--background-color);
+    border-radius: 10px;
+}
+
+.challenges-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+.challenges-list::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 40px 20px;
+    font-style: italic;
+}
+
+.challenge-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--background-color);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--border-color);
+    min-height: 44px;
+}
+
+.challenge-item:active {
+    background-color: rgba(99, 102, 241, 0.1);
+}
+
+.challenge-item:hover {
+    background-color: var(--border-color);
+    transform: translateX(4px);
+}
+
+.challenge-item.completed {
+    border-left-color: var(--success-color);
+    opacity: 0.7;
+}
+
+.challenge-item.completed:hover {
+    background-color: rgba(16, 185, 129, 0.05);
+}
+
+.challenge-checkbox {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+    min-width: 20px;
+}
+
+.challenge-text {
+    flex: 1;
+    word-break: break-word;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.challenge-item.completed .challenge-text {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.challenge-delete {
+    flex-shrink: 0;
+    background-color: transparent;
+    color: var(--danger-color);
+    border: none;
+    cursor: pointer;
+    font-size: 1.25rem;
+    padding: 4px 8px;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    opacity: 0.6;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.challenge-delete:hover {
+    background-color: rgba(239, 68, 68, 0.1);
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.challenge-delete:active {
+    transform: scale(0.95);
+}
+
+/* Stats Section */
+.stats-section {
+    background: var(--surface-color);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    transition: all 0.3s ease;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    background-color: var(--background-color);
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    color: var(--primary-color);
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Actions Section */
+.actions-section {
+    background: var(--surface-color);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+/* Responsive Design - Tablet & Medium Screens */
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+
+    header {
+        margin-bottom: 32px;
+        padding: 16px 0;
+    }
+
+    .header-top {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    header h1 {
+        font-size: 2rem;
+        width: 100%;
+    }
+
+    .theme-toggle {
+        position: static;
+        width: 48px;
+        height: 48px;
+    }
+
+    .challenge-of-day-card {
+        padding: 24px;
+    }
+
+    .featured-text {
+        font-size: 1.15rem;
+    }
+
+    .form-section,
+    .challenges-section,
+    .stats-section,
+    .actions-section {
+        padding: 20px;
+    }
+
+    .challenges-list {
+        max-height: 400px;
+    }
+
+    .stats-section {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    main {
+        gap: 24px;
+    }
+}
+
+/* Responsive Design - Mobile */
+@media (max-width: 480px) {
+    .container {
+        padding: 12px;
+    }
+
+    header {
+        margin-bottom: 24px;
+        padding: 12px 0;
+    }
+
+    header h1 {
+        font-size: 1.75rem;
+        margin-bottom: 12px;
+    }
+
+    .subtitle {
+        font-size: 0.9rem;
+    }
+
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+
+    .header-top {
+        margin-bottom: 8px;
+    }
+
+    .challenge-of-day-card {
+        padding: 20px;
+    }
+
+    .featured-text {
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+    }
+
+    .featured-challenge {
+        padding: 16px;
+    }
+
+    .form-section,
+    .challenges-section,
+    .stats-section,
+    .actions-section {
+        padding: 16px;
+    }
+
+    .challenges-section h2 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+    }
+
+    .form-section h2 {
+        font-size: 1rem;
+    }
+
+    .input-group {
+        gap: 8px;
+    }
+
+    .challenge-input,
+    .btn {
+        font-size: 16px;
+        padding: 10px 12px;
+    }
+
+    .btn-primary {
+        padding: 10px 16px;
+    }
+
+    .challenge-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .challenge-text {
+        font-size: 0.9rem;
+    }
+
+    .challenge-delete {
+        font-size: 1.1rem;
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .tab-controls {
+        gap: 4px;
+        margin-bottom: 12px;
+    }
+
+    .tab-btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+        min-height: 40px;
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+    }
+
+    .empty-state {
+        padding: 24px 12px;
+        font-size: 0.9rem;
+    }
+
+    .challenges-list {
+        max-height: 350px;
+        gap: 10px;
+    }
+
+    main {
+        gap: 20px;
+    }
+}
+
+/* Accessibility & Touch Optimizations */
+@media (hover: none) {
+    .btn:active,
+    .tab-btn:active,
+    .theme-toggle:active {
+        background-color: rgba(99, 102, 241, 0.1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.challenge-item {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.challenge-of-day-card {
+    animation: pulse 3s ease-in-out infinite;
+    animation-duration: 4s;
+}
+

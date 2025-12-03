@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Challenge Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1>🎯 Daily Challenge Generator</h1>
+                <button id="themeToggle" class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            <p class="subtitle">Complete your daily challenge and track your progress</p>
+        </header>
+
+        <main>
+            <!-- Challenge of the Day -->
+            <section class="challenge-of-day-section">
+                <div class="challenge-of-day-card">
+                    <h2>Today's Challenge</h2>
+                    <p class="date-display" id="dateDisplay"></p>
+                    <div class="featured-challenge">
+                        <p id="featuredChallenge" class="featured-text"></p>
+                        <label class="featured-checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="dailyChallengeCheckbox" 
+                                class="featured-checkbox"
+                            >
+                            <span>Mark as Complete</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Custom Challenge Form -->
+            <section class="form-section">
+                <h2>Add Your Own Challenge</h2>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="challengeInput" 
+                        class="challenge-input" 
+                        placeholder="Enter a custom challenge..."
+                        autocomplete="off"
+                    >
+                    <button id="addBtn" class="btn btn-primary">Add Challenge</button>
+                </div>
+            </section>
+
+            <!-- Default Challenges List -->
+            <section class="challenges-section">
+                <h2>Suggested Challenges</h2>
+                <div class="tab-controls">
+                    <button id="allChallengesTab" class="tab-btn active" data-filter="all">All</button>
+                    <button id="completedChallengesTab" class="tab-btn" data-filter="completed">Completed</button>
+                    <button id="pendingChallengesTab" class="tab-btn" data-filter="pending">Pending</button>
+                </div>
+                <div id="defaultChallengesList" class="challenges-list">
+                    <p class="empty-state">Loading challenges...</p>
+                </div>
+            </section>
+
+            <!-- Custom Challenges List -->
+            <section class="challenges-section">
+                <h2>Your Custom Challenges</h2>
+                <div id="customChallengesList" class="challenges-list">
+                    <p class="empty-state">No custom challenges yet. Add one above!</p>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="stats-section">
+                <div class="stat">
+                    <span class="stat-label">Total:</span>
+                    <span id="totalCount" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Completed:</span>
+                    <span id="completedCount" class="stat-value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Custom:</span>
+                    <span id="customCount" class="stat-value">0</span>
+                </div>
+            </section>
+
+            <!-- Clear Custom Challenges Button -->
+            <section class="actions-section">
+                <button id="clearCustomBtn" class="btn btn-danger">Clear Custom Challenges</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
